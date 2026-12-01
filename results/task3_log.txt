@@ -1,0 +1,150 @@
+
+============================================================
+Task 3. Experimental emulator limits
+============================================================
+RAM = 36.0 GiB, time limit per run = 900 s, memory guard = 70% of RAM
+
+-- standard     n= 4 N=    15 (12 qubits, predicted 0.29 GiB) ...
+   [standard n=4 N=15] attempt 1: a=2, r=4: SUCCESS: a^(r/2) mod N = 4;  gcd(4-1, 15) = 3,  gcd(4+1, 15) = 5  ->  15 = 3 x 5
+   => success, total 0.559 s, sim 0.028 s, peak RSS 115.2 MiB  15 = 3 x 5
+
+-- sc_dynamic   n= 4 N=    15 (5 qubits, predicted 0.29 GiB) ...
+   [sc_dynamic n=4 N=15] attempt 1: a=2, r=4: SUCCESS: a^(r/2) mod N = 4;  gcd(4-1, 15) = 3,  gcd(4+1, 15) = 5  ->  15 = 3 x 5
+   => success, total 0.566 s, sim 0.012 s, peak RSS 116.3 MiB  15 = 3 x 5
+
+-- sc_segmented n= 4 N=    15 (5 qubits, predicted 0.29 GiB) ...
+   [sc_segmented n=4 N=15] attempt 1: a=2, r=4: SUCCESS: a^(r/2) mod N = 4;  gcd(4-1, 15) = 3,  gcd(4+1, 15) = 5  ->  15 = 3 x 5
+   => success, total 0.308 s, sim 0.017 s, peak RSS 83.8 MiB  15 = 3 x 5
+
+-- standard     n= 5 N=    21 (15 qubits, predicted 0.29 GiB) ...
+   [standard n=5 N=21] attempt 1: a=19, r=6: SUCCESS: a^(r/2) mod N = 13;  gcd(13-1, 21) = 3,  gcd(13+1, 21) = 7  ->  21 = 3 x 7
+   => success, total 0.639 s, sim 0.195 s, peak RSS 119.6 MiB  21 = 3 x 7
+
+-- sc_dynamic   n= 5 N=    21 (6 qubits, predicted 0.29 GiB) ...
+   [sc_dynamic n=5 N=21] attempt 1: a=19, r=6: SUCCESS: a^(r/2) mod N = 13;  gcd(13-1, 21) = 3,  gcd(13+1, 21) = 7  ->  21 = 3 x 7
+   => success, total 0.443 s, sim 0.021 s, peak RSS 123.7 MiB  21 = 3 x 7
+
+-- sc_segmented n= 5 N=    21 (6 qubits, predicted 0.29 GiB) ...
+   [sc_segmented n=5 N=21] attempt 1: a=19, r=6: SUCCESS: a^(r/2) mod N = 13;  gcd(13-1, 21) = 3,  gcd(13+1, 21) = 7  ->  21 = 3 x 7
+   => success, total 0.239 s, sim 0.036 s, peak RSS 86.7 MiB  21 = 3 x 7
+
+-- standard     n= 6 N=    55 (18 qubits, predicted 0.30 GiB) ...
+   [standard n=6 N=55] attempt 1: a=28, r=20: SUCCESS: a^(r/2) mod N = 34;  gcd(34-1, 55) = 11,  gcd(34+1, 55) = 5  ->  55 = 11 x 5
+   => success, total 0.883 s, sim 0.278 s, peak RSS 145.9 MiB  55 = 11 x 5
+
+-- sc_dynamic   n= 6 N=    55 (7 qubits, predicted 0.30 GiB) ...
+   [sc_dynamic n=6 N=55] attempt 1: a=28, r=20: SUCCESS: a^(r/2) mod N = 34;  gcd(34-1, 55) = 11,  gcd(34+1, 55) = 5  ->  55 = 11 x 5
+   => success, total 0.653 s, sim 0.047 s, peak RSS 150.9 MiB  55 = 11 x 5
+
+-- sc_segmented n= 6 N=    55 (7 qubits, predicted 0.29 GiB) ...
+   [sc_segmented n=6 N=55] attempt 1: a=28, r=20: SUCCESS: a^(r/2) mod N = 34;  gcd(34-1, 55) = 11,  gcd(34+1, 55) = 5  ->  55 = 11 x 5
+   => success, total 0.321 s, sim 0.06 s, peak RSS 99.5 MiB  55 = 11 x 5
+
+-- standard     n= 7 N=   119 (21 qubits, predicted 0.36 GiB) ...
+   [standard n=7 N=119] attempt 1: a=8, r=8: SUCCESS: a^(r/2) mod N = 50;  gcd(50-1, 119) = 7,  gcd(50+1, 119) = 17  ->  119 = 7 x 17
+   => success, total 2.107 s, sim 1.656 s, peak RSS 278.8 MiB  119 = 7 x 17
+
+-- sc_dynamic   n= 7 N=   119 (8 qubits, predicted 0.33 GiB) ...
+   [sc_dynamic n=7 N=119] attempt 1: a=8, r=8: SUCCESS: a^(r/2) mod N = 50;  gcd(50-1, 119) = 7,  gcd(50+1, 119) = 17  ->  119 = 7 x 17
+   => success, total 0.553 s, sim 0.034 s, peak RSS 171.8 MiB  119 = 7 x 17
+
+-- sc_segmented n= 7 N=   119 (8 qubits, predicted 0.30 GiB) ...
+   [sc_segmented n=7 N=119] attempt 1: a=8, r=8: SUCCESS: a^(r/2) mod N = 50;  gcd(50-1, 119) = 7,  gcd(50+1, 119) = 17  ->  119 = 7 x 17
+   => success, total 0.291 s, sim 0.102 s, peak RSS 111.5 MiB  119 = 7 x 17
+
+-- standard     n= 8 N=   247 (24 qubits, predicted 0.74 GiB) ...
+   [standard n=8 N=247] attempt 1: a=88, r=6: FAILURE: the trivial root a^(r/2) = 88^3 = 246 ≡ -1 (mod 247); gcd(a^(r/2)+1, N) = N
+   [standard n=8 N=247] attempt 2: a=42, r=9: FAILURE: r = 9 is odd, r/2 is not an integer
+   [standard n=8 N=247] attempt 3: a=119, r=36: SUCCESS: a^(r/2) mod N = 77;  gcd(77-1, 247) = 19,  gcd(77+1, 247) = 13  ->  247 = 19 x 13
+   => success, total 211.513 s, sim 210.341 s, peak RSS 1375.0 MiB  247 = 19 x 13
+
+-- sc_dynamic   n= 8 N=   247 (9 qubits, predicted 0.48 GiB) ...
+   [sc_dynamic n=8 N=247] attempt 1: a=88, r=6: FAILURE: the trivial root a^(r/2) = 88^3 = 246 ≡ -1 (mod 247); gcd(a^(r/2)+1, N) = N
+   [sc_dynamic n=8 N=247] attempt 2: a=42, r=9: FAILURE: r = 9 is odd, r/2 is not an integer
+   [sc_dynamic n=8 N=247] attempt 3: a=119, r=36: SUCCESS: a^(r/2) mod N = 77;  gcd(77-1, 247) = 19,  gcd(77+1, 247) = 13  ->  247 = 19 x 13
+   => success, total 1.169 s, sim 0.528 s, peak RSS 1403.5 MiB  247 = 19 x 13
+
+-- sc_segmented n= 8 N=   247 (9 qubits, predicted 0.31 GiB) ...
+   [sc_segmented n=8 N=247] attempt 1: a=88, r=6: FAILURE: the trivial root a^(r/2) = 88^3 = 246 ≡ -1 (mod 247); gcd(a^(r/2)+1, N) = N
+   [sc_segmented n=8 N=247] attempt 2: a=42, r=9: FAILURE: r = 9 is odd, r/2 is not an integer
+   [sc_segmented n=8 N=247] attempt 3: a=119, r=36: SUCCESS: a^(r/2) mod N = 77;  gcd(77-1, 247) = 19,  gcd(77+1, 247) = 13  ->  247 = 19 x 13
+   => success, total 1.134 s, sim 0.776 s, peak RSS 903.5 MiB  247 = 19 x 13
+
+-- standard     n= 9 N=   437 (27 qubits, predicted 3.46 GiB) ...
+   => timeout, total 900 s, sim  s, peak RSS  MiB  
+
+-- sc_dynamic   n= 9 N=   437 (10 qubits, predicted 1.14 GiB) ...
+   [sc_dynamic n=9 N=437] attempt 1: a=318, r=198: FAILURE: the trivial root a^(r/2) = 318^99 = 436 ≡ -1 (mod 437); gcd(a^(r/2)+1, N) = N
+   [sc_dynamic n=9 N=437] attempt 2: a=26, r=33: FAILURE: r = 33 is odd, r/2 is not an integer
+   [sc_dynamic n=9 N=437] attempt 3: a=265, r=22: SUCCESS: a^(r/2) mod N = 208;  gcd(208-1, 437) = 23,  gcd(208+1, 437) = 19  ->  437 = 23 x 19
+   => success, total 5.954 s, sim 3.457 s, peak RSS 4915.8 MiB  437 = 23 x 19
+
+-- sc_segmented n= 9 N=   437 (10 qubits, predicted 0.36 GiB) ...
+   [sc_segmented n=9 N=437] attempt 1: a=318, r=198: FAILURE: the trivial root a^(r/2) = 318^99 = 436 ≡ -1 (mod 437); gcd(a^(r/2)+1, N) = N
+   [sc_segmented n=9 N=437] attempt 2: a=26, r=33: FAILURE: r = 33 is odd, r/2 is not an integer
+   [sc_segmented n=9 N=437] attempt 3: a=265, r=22: SUCCESS: a^(r/2) mod N = 208;  gcd(208-1, 437) = 23,  gcd(208+1, 437) = 19  ->  437 = 23 x 19
+   => success, total 5.064 s, sim 4.164 s, peak RSS 3339.0 MiB  437 = 23 x 19
+
+-- sc_dynamic   n=10 N=   899 (11 qubits, predicted 4.04 GiB) ...
+   [sc_dynamic n=10 N=899] attempt 1: a=622, r=70: SUCCESS: a^(r/2) mod N = 869;  gcd(869-1, 899) = 31,  gcd(869+1, 899) = 29  ->  899 = 31 x 29
+   => success, total 9.675 s, sim 5.677 s, peak RSS 9067.6 MiB  899 = 31 x 29
+
+-- sc_segmented n=10 N=   899 (11 qubits, predicted 0.54 GiB) ...
+   [sc_segmented n=10 N=899] attempt 1: a=622, r=70: SUCCESS: a^(r/2) mod N = 869;  gcd(869-1, 899) = 31,  gcd(869+1, 899) = 29  ->  899 = 31 x 29
+   => success, total 7.072 s, sim 5.847 s, peak RSS 4504.0 MiB  899 = 31 x 29
+
+-- sc_dynamic   n=11 N=  2021 (12 qubits, predicted 16.79 GiB) ...
+   [sc_dynamic n=11 N=2021] attempt 1: a=579, r=966: FAILURE: the trivial root a^(r/2) = 579^483 = 2020 ≡ -1 (mod 2021); gcd(a^(r/2)+1, N) = N
+   [sc_dynamic n=11 N=2021] attempt 2: a=575, r=322: SUCCESS: a^(r/2) mod N = 1033;  gcd(1033-1, 2021) = 43,  gcd(1033+1, 2021) = 47  ->  2021 = 43 x 47
+   => success, total 158.289 s, sim 64.822 s, peak RSS 13699.3 MiB  2021 = 43 x 47
+
+-- sc_segmented n=11 N=  2021 (12 qubits, predicted 1.29 GiB) ...
+   [sc_segmented n=11 N=2021] attempt 1: a=579, r=966: FAILURE: the trivial root a^(r/2) = 579^483 = 2020 ≡ -1 (mod 2021); gcd(a^(r/2)+1, N) = N
+   [sc_segmented n=11 N=2021] attempt 2: a=575, r=322: SUCCESS: a^(r/2) mod N = 1033;  gcd(1033-1, 2021) = 43,  gcd(1033+1, 2021) = 47  ->  2021 = 43 x 47
+   => success, total 66.02 s, sim 54.895 s, peak RSS 13483.4 MiB  2021 = 43 x 47
+
+-- sc_dynamic   n=12 N=  4087: SKIPPED, needs ~72.3 GiB > 70% RAM
+-- sc_segmented n=12 N=  4087 (13 qubits, predicted 4.29 GiB) ...
+   [sc_segmented n=12 N=4087] attempt 1: a=3033, r=660: SUCCESS: a^(r/2) mod N = 1341;  gcd(1341-1, 4087) = 67,  gcd(1341+1, 4087) = 61  ->  4087 = 67 x 61
+   => success, total 194.796 s, sim 159.722 s, peak RSS 13636.6 MiB  4087 = 67 x 61
+
+-- sc_segmented n=13 N=  8051 (14 qubits, predicted 16.29 GiB) ...
+   => timeout, total 900 s, sim  s, peak RSS  MiB  
+
+
+================================================================================================
+mode            n      N qubits     status      r        factors   total s     sim s  peak MiB
+standard        4     15     12    success      4     15 = 3 x 5     0.559     0.028     115.2
+standard        5     21     15    success      6     21 = 3 x 7     0.639     0.195     119.6
+standard        6     55     18    success     20    55 = 11 x 5     0.883     0.278     145.9
+standard        7    119     21    success      8   119 = 7 x 17     2.107     1.656     278.8
+standard        8    247     24    success     36  247 = 19 x 13   211.513   210.341    1375.0
+standard        9    437     27    timeout                             900                    
+sc_dynamic      4     15      5    success      4     15 = 3 x 5     0.566     0.012     116.3
+sc_dynamic      5     21      6    success      6     21 = 3 x 7     0.443     0.021     123.7
+sc_dynamic      6     55      7    success     20    55 = 11 x 5     0.653     0.047     150.9
+sc_dynamic      7    119      8    success      8   119 = 7 x 17     0.553     0.034     171.8
+sc_dynamic      8    247      9    success     36  247 = 19 x 13     1.169     0.528    1403.5
+sc_dynamic      9    437     10    success     22  437 = 23 x 19     5.954     3.457    4915.8
+sc_dynamic     10    899     11    success     70  899 = 31 x 29     9.675     5.677    9067.6
+sc_dynamic     11   2021     12    success    322 2021 = 43 x 47   158.289    64.822   13699.3
+sc_dynamic     12   4087     13  no_memory                                                    
+sc_segmented    4     15      5    success      4     15 = 3 x 5     0.308     0.017      83.8
+sc_segmented    5     21      6    success      6     21 = 3 x 7     0.239     0.036      86.7
+sc_segmented    6     55      7    success     20    55 = 11 x 5     0.321      0.06      99.5
+sc_segmented    7    119      8    success      8   119 = 7 x 17     0.291     0.102     111.5
+sc_segmented    8    247      9    success     36  247 = 19 x 13     1.134     0.776     903.5
+sc_segmented    9    437     10    success     22  437 = 23 x 19     5.064     4.164    3339.0
+sc_segmented   10    899     11    success     70  899 = 31 x 29     7.072     5.847    4504.0
+sc_segmented   11   2021     12    success    322 2021 = 43 x 47     66.02    54.895   13483.4
+sc_segmented   12   4087     13    success    660 4087 = 67 x 61   194.796   159.722   13636.6
+sc_segmented   13   8051     14    timeout                             900                    
+================================================================================================
+MAX for standard     : n = 8 bits, N = 247 = 13 x 19, 24 qubits, 211.5 s
+MAX for sc_dynamic   : n = 11 bits, N = 2021 = 43 x 47, 12 qubits, 158.3 s
+MAX for sc_segmented : n = 12 bits, N = 4087 = 61 x 67, 13 qubits, 194.8 s
+   sc_dynamic: +3 bits compared with the standard 3n-qubit circuit
+   sc_segmented: +4 bits compared with the standard 3n-qubit circuit
+plot saved: task3_scaling.png
+
+Results folder: /Users/viktoriabalackaa/Desktop/навчання /6 курс/1 семестр/кванти/Lab 1/results

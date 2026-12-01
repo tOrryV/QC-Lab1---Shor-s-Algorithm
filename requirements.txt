@@ -1,0 +1,4 @@
+qiskit>=1.2
+qiskit-aer
+numpy
+matplotlib

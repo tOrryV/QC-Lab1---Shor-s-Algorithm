@@ -1,0 +1,26 @@
+mode,n,N,p,q,qubits,status,a,r,factors,attempts,shots,time_total_s,time_sim_s,peak_rss_MiB,predicted_MiB,note
+standard,4,15,3,5,12,success,2,4,15 = 3 x 5,1,64,0.559,0.028,115.2,300.3,exact QFT; 1 lucky gcd
+sc_dynamic,4,15,3,5,5,success,2,4,15 = 3 x 5,1,16,0.566,0.012,116.3,300.4,AQFT kmax=5; 1 lucky gcd
+sc_segmented,4,15,3,5,5,success,2,4,15 = 3 x 5,1,4,0.308,0.017,83.8,300.1,merged corrections; 1 lucky gcd
+standard,5,21,3,7,15,success,19,6,21 = 3 x 7,1,64,0.639,0.195,119.6,301.9,exact QFT; 2 lucky gcd
+sc_dynamic,5,21,3,7,6,success,19,6,21 = 3 x 7,1,16,0.443,0.021,123.7,301.9,AQFT kmax=6; 2 lucky gcd
+sc_segmented,5,21,3,7,6,success,19,6,21 = 3 x 7,1,4,0.239,0.036,86.7,300.2,merged corrections; 2 lucky gcd
+standard,6,55,5,11,18,success,28,20,55 = 11 x 5,1,64,0.883,0.278,145.9,311.2,exact QFT
+sc_dynamic,6,55,5,11,7,success,28,20,55 = 11 x 5,1,16,0.653,0.047,150.9,309.0,AQFT kmax=6
+sc_segmented,6,55,5,11,7,success,28,20,55 = 11 x 5,1,4,0.321,0.06,99.5,301.0,merged corrections
+standard,7,119,7,17,21,success,8,8,119 = 7 x 17,1,64,2.107,1.656,278.8,369.6,exact QFT
+sc_dynamic,7,119,7,17,8,success,8,8,119 = 7 x 17,1,16,0.553,0.034,171.8,342.0,AQFT kmax=6
+sc_segmented,7,119,7,17,8,success,8,8,119 = 7 x 17,1,4,0.291,0.102,111.5,304.0,merged corrections
+standard,8,247,13,19,24,success,119,36,247 = 19 x 13,3,192,211.513,210.341,1375.0,760.8,exact QFT
+sc_dynamic,8,247,13,19,9,success,119,36,247 = 19 x 13,3,48,1.169,0.528,1403.5,492.0,AQFT kmax=6
+sc_segmented,8,247,13,19,9,success,119,36,247 = 19 x 13,3,12,1.134,0.776,903.5,316.0,merged corrections
+standard,9,437,19,23,27,timeout,,,,,,900,,,3538.4,killed after time limit
+sc_dynamic,9,437,19,23,10,success,265,22,437 = 23 x 19,3,48,5.954,3.457,4915.8,1164.0,AQFT kmax=7
+sc_segmented,9,437,19,23,10,success,265,22,437 = 23 x 19,3,12,5.064,4.164,3339.0,364.0,merged corrections
+sc_dynamic,10,899,29,31,11,success,622,70,899 = 31 x 29,1,16,9.675,5.677,9067.6,4140.0,AQFT kmax=7
+sc_segmented,10,899,29,31,11,success,622,70,899 = 31 x 29,1,4,7.072,5.847,4504.0,556.0,merged corrections
+sc_dynamic,11,2021,43,47,12,success,575,322,2021 = 43 x 47,2,32,158.289,64.822,13699.3,17196.0,AQFT kmax=7
+sc_segmented,11,2021,43,47,12,success,575,322,2021 = 43 x 47,2,8,66.02,54.895,13483.4,1324.0,merged corrections
+sc_dynamic,12,4087,61,67,13,no_memory,,,,,,,,,74028.0,needs ~72.3 GiB > 70% RAM
+sc_segmented,12,4087,61,67,13,success,3033,660,4087 = 67 x 61,1,4,194.796,159.722,13636.6,4396.0,merged corrections
+sc_segmented,13,8051,83,97,14,timeout,,,,,,900,,,16684.0,killed after time limit

@@ -1,0 +1,147 @@
+\documentclass[12pt]{article}
+\setcounter{tocdepth}{3}
+
+% ---------------------------------------------------------------------------
+% pdfLaTeX (як у шаблоні) або XeLaTeX/LuaLaTeX --- обирається автоматично
+% ---------------------------------------------------------------------------
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[pdftex]{graphicx}
+    \usepackage[T2A]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage[english,ukrainian]{babel}
+    \usepackage{soul}
+\else
+    \usepackage{graphicx}
+    \usepackage{fontspec}
+    \usepackage{polyglossia}
+    \setdefaultlanguage{ukrainian}
+    \setotherlanguage{english}
+    \setmainfont{FreeSerif}
+    \setsansfont{FreeSans}
+    \setmonofont{DejaVu Sans Mono}[Scale=0.82]
+    \newfontfamily\cyrillicfont{FreeSerif}
+    \newfontfamily\cyrillicfontsf{FreeSans}
+    \newfontfamily\cyrillicfonttt{DejaVu Sans Mono}[Scale=0.82]
+\fi
+
+\usepackage{amsthm,amsfonts,amsmath,amssymb,amscd}
+\usepackage{geometry}
+\usepackage{indentfirst}
+\usepackage[singlelinecheck=off,center]{caption}
+\usepackage{icomma}
+\usepackage{tocloft}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{euscript}
+\usepackage[usenames]{color}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage[most]{tcolorbox}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{diagbox}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{quantikz}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{a4paper,top=2cm,bottom=2cm,left=2.5cm,right=1cm}
+\linespread{1.0}
+\sloppy
+\clubpenalty=10000
+\widowpenalty=10000
+\relpenalty=\maxdimen
+\binoppenalty=\maxdimen
+
+\newcommand{\todo}[1]{\textcolor{red}{#1}}
+\renewcommand{\labelitemi}{\normalfont\bfseries{--}}
+
+\makeatletter
+\let\ps@plain\ps@fancy
+\makeatother
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+\let\geq\geqslant
+\let\leq\leqslant
+
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\QFT}{QFT}
+\DeclareMathOperator{\IQFT}{IQFT}
+\providecommand{\ket}[1]{\left|#1\right\rangle}
+\providecommand{\bra}[1]{\left\langle#1\right|}
+\newcommand*{\Zgroup}[1]{\ensuremath \mathbb Z^{*}_{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{\indent Теорема}[section]
+\newtheorem{claim}{\indent Твердження}[section]
+\newtheorem{lemma}{\indent Лема}[section]
+\newtheorem{corollary}{\indent Наслідок}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{\indent Означення}[section]
+\theoremstyle{remark}
+\newtheorem*{remark}{\indent \textbf{Зауваження}}
+\renewenvironment{proof}{{\indent\textbf{Доведення.}~}}{\qed}
+
+\newcommand{\engl}[1]{(англ. \emph{#1})}
+\newcommand{\fn}[1]{$\mathsf{#1}$}          % ім'я функції / файлу в тексті
+\newcommand{\lib}{\textsuperscript{\textcolor{blue}{[L]}}}   % позначка: бібліотечний код
+\newcommand{\own}{\textsuperscript{\textcolor{teal}{[O]}}}   % позначка: власний код
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{teal},
+    commentstyle=\color{gray},
+    breaklines=true,
+    frame=single,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    upquote=true
+}
+\lstdefinestyle{console}{language={},basicstyle=\ttfamily\scriptsize,frame=single,
+    backgroundcolor=\color{black!4},keywordstyle={},stringstyle={},commentstyle={}}
+
+% Скриншот: вставляється, якщо файл існує, інакше --- червона рамка-заглушка
+\newcommand{\screenshot}[4][\textwidth]{%
+\begin{figure}[H]
+    \centering
+    \IfFileExists{images/#2}{\includegraphics[width=#1]{images/#2}}{%
+        \fbox{\parbox[c][2.2cm][c]{0.9\textwidth}{\centering\textcolor{red}{[Місце для скриншоту \texttt{images/\detokenize{#2}}]}}}}
+    \caption{#3}
+    \label{#4}
+\end{figure}}
+
+\begin{document}
+
+\input{title}
+
+\pagenumbering{gobble}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{3}
+\input{intro}
+\input{model}
+\input{hid_of_work}
+\input{framework}
+\input{problems}
+\input{ai_usage}
+\input{conclusion}
+\input{refs}
+
+\end{document}
